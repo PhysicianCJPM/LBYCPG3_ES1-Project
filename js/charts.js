@@ -75,14 +75,16 @@
     ctx.fillStyle = '#0f766e';
     ctx.font = '10px Segoe UI, Arial, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('1st DL (3.4)', pad.left + plotW, dlY - 7);
+    ctx.fillText('1st DL (3.4)', pad.left + plotW, dlY + 12);
 
-    // Compute coordinates
+    // Compute coordinates with horizontal inset so outer labels never clip
+    const insetX = validTerms.length > 1 ? 26 : 0;
+    const usableW = Math.max(plotW - insetX * 2, 10);
     const points = validTerms.map((t, idx) => {
       const x =
         validTerms.length === 1
           ? pad.left + plotW / 2
-          : pad.left + (idx / (validTerms.length - 1)) * plotW;
+          : pad.left + insetX + (idx / (validTerms.length - 1)) * usableW;
       const y = pad.top + plotH - (t.gpa / 4) * plotH;
       return { x, y, term: t.term, gpa: t.gpa };
     });
