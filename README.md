@@ -78,6 +78,8 @@ LBYCPG3_ES1-Project/
 ├── .gitignore                 # Keeps local docs, slides, videos, and OS files out of Git
 ├── README.md                  # Project overview, architecture, testing, and deployment docs
 ├── index.html                 # Semantic HTML5 + Bootstrap 5.3 responsive dashboard
+├── assets/
+│   └── dlsu_logo.png          # Official DLSU seal used for navbar branding and favicon
 ├── css/
 │   └── style.css              # DLSU Animo-green theme, grade pills, clamp() typography
 ├── js/
